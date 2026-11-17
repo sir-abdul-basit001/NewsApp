@@ -1,51 +1,44 @@
-import React from "react"
 import Default from "../assets/Default.jpg"
 
 const NewsItems = ({ title, description, src, url }) => {
   return (
-    <div
-      style={{
-        backgroundColor: "black",
-        color: "white",
-        maxWidth: "30%",
-        margin: "4px",
-        display: "inline-block",
-        padding: "3px",
-        borderRadius: "16px",
-        border: "2px solid red",
-      }}
-    >
-      <img
-        src={src ? src : Default}
-        className="card-img-top"
-        alt="..."
-        onError={(e) => {
-          e.currentTarget.src = Default
-        }}
-        style={{
-          borderRadius: "12px",
-          height: "200px",
-          width: "360px",
-        }}
-      />
-
+    <div className="col-12 col-sm-6 col-lg-4 col-xl-3">
       <div
-        className="card-body"
-        style={{
-          height: "200px",
-
-          padding: "6px",
-        }}
+        className="card h-100 bg-black text-white border-danger border-2"
+        style={{ borderRadius: "16px" }}
       >
-        <h5 className="card-title">{title?.slice(0, 50)}</h5>
-        <p className="card-text">
-          {description
-            ? description.slice(0, 90)
-            : "Please Visit the whole news"}
-        </p>
-        <a href={url} className="btn btn-primary">
-          Read More
-        </a>
+        <img
+          src={src || Default}
+          alt={title || "news"}
+          className="card-img-top"
+          loading="lazy"
+          referrerPolicy="no-referrer"
+          onError={(e) => {
+            e.currentTarget.onerror = null // prevents a possible error loop
+            e.currentTarget.src = Default
+          }}
+          style={{
+            height: "200px",
+            objectFit: "cover",
+            borderRadius: "14px 14px 0 0",
+          }}
+        />
+        <div className="card-body d-flex flex-column">
+          <h5 className="card-title">{title?.slice(0, 60)}</h5>
+          <p className="card-text">
+            {description
+              ? description.slice(0, 90)
+              : "Please visit the whole news"}
+          </p>
+          <a
+            href={url}
+            className="btn btn-primary mt-auto"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Read More
+          </a>
+        </div>
       </div>
     </div>
   )

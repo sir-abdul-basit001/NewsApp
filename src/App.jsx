@@ -1,15 +1,19 @@
 import { useState } from "react"
 import Navbar from "./Components/Navbar"
 import NewsBorad from "./Components/NewsBorad"
-import NewsItems from "./Components/NewsItems"
 
 function App() {
   const [catagory, setCatagory] = useState("general")
+  const [country, setCountry] = useState("us")
+
   return (
     <>
-      <Navbar setCatagory={setCatagory} />
-      <NewsBorad catagory={catagory} />
-      <NewsItems />
+      <Navbar
+        setCatagory={setCatagory}
+        country={country}
+        setCountry={setCountry}
+      />
+      <NewsBorad catagory={catagory} country={country} />
     </>
   )
 }
