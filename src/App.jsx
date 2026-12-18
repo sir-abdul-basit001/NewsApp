@@ -13,6 +13,7 @@ function App() {
         country={country}
         setCountry={setCountry}
       />
+
       <NewsBorad catagory={catagory} country={country} />
     </>
   )

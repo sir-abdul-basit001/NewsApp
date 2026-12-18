@@ -5,39 +5,43 @@ const NewsItems = ({ title, description, src, url }) => {
     <div className="col-12 col-sm-6 col-lg-4 col-xl-3">
       <div
         className="card h-100 bg-black text-white border-danger border-2"
-        style={{ borderRadius: "16px" }}
+        style={{ borderRadius: "16px", overflow: "hidden" }}
       >
         <img
           src={src || Default}
-          alt={title || "news"}
+          alt={title || "News"}
           className="card-img-top"
           loading="lazy"
           referrerPolicy="no-referrer"
           onError={(e) => {
-            e.currentTarget.onerror = null // prevents a possible error loop
+            e.currentTarget.onerror = null
             e.currentTarget.src = Default
           }}
           style={{
             height: "200px",
             objectFit: "cover",
-            borderRadius: "14px 14px 0 0",
           }}
         />
+
         <div className="card-body d-flex flex-column">
-          <h5 className="card-title">{title?.slice(0, 60)}</h5>
+          <h5 className="card-title">{title || "Untitled News"}</h5>
+
           <p className="card-text">
             {description
-              ? description.slice(0, 90)
-              : "Please visit the whole news"}
+              ? description.slice(0, 90) + "..."
+              : "Please visit the full article for more information."}
           </p>
-          <a
-            href={url}
-            className="btn btn-primary mt-auto"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Read More
-          </a>
+
+          {url && (
+            <a
+              href={url}
+              className="btn btn-danger mt-auto"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Read More
+            </a>
+          )}
         </div>
       </div>
     </div>
